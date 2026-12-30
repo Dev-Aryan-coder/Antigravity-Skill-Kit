@@ -6,7 +6,8 @@ const { readProject, where, show } = require('./lib.cjs');
 function compare(p) {
   const from = c => where(p, c.file, c.line), missing = [], method = [], unsure = [];
   for (const c of p.calls) {
-    if (c.open) unsure.push(`${from(c)}   (the address is built while the program runs)`);
+    if (p.hand.length && !c.to.length && !c.open) unsure.push(`${c.method === '?' ? '' : c.method + ' '}${show(c.segs)}  <-  ${from(c)}   (the router in ${where(p, p.hand[0].file || p.hand[0])} is written by hand)`);
+    else if (c.open) unsure.push(`${from(c)}   (the address is built while the program runs)`);
     else if (!c.path.length) (c.unsure ? unsure : missing).push(`${c.method === '?' ? '' : c.method + ' '}${show(c.segs)}  <-  ${from(c)}`);
     else if (!c.to.length) method.push(`${c.method} ${show(c.segs)}  <-  ${from(c)}   the API offers ${[...new Set(c.path.map(r => r.method))].join(', ')} (${where(p, c.path[0].file, c.path[0].line)})`);
   }

@@ -216,7 +216,7 @@ function callsIn(f, apiFirst) {
     if (/\.(json|txt|csv|xml|png|jpe?g|svg|webp|gif|ico|css|js|html?|pdf|zip|vsix|woff2?|mp[34]|webm|glb|wasm)$/i.test(v.replace(/[?#].*$/, ''))) continue;
     if (/^\s*\+/.test(masked.slice(s.end)) && v.endsWith('/')) segs.push('*');
     const verb = names.map(n => VERB[n.toLowerCase()]).find(x => x && x !== 'ANY');
-    const opt = /\b(?:method|type)\s*[:=]\s*["'`](\w+)["'`]/i.exec(span);
+    const opt = /\b(?:method|type)\s*[:=]\s*["'`](get|post|put|patch|delete|head|options)["'`]/i.exec(span); // type: 'http' is no method
     const method = opt ? opt[1].toUpperCase() : verb || (names.length && names.every(n => /^\$?fetch$|^EventSource$|^useSWR$/.test(n)) && !/\bmethod\b|\.\.\.|,\s*[\w$]+\s*\)$/.test(span) ? 'GET' : '?');
     out.push({ method, raw: show(segs), file: f, line: lineOf(code, s.start), base: base && !abs });
   }
@@ -319,7 +319,9 @@ function readProject(root) {
     c.path = hit; c.to = hit.filter(r => c.method === '?' || r.method === 'ANY' || r.method === c.method || (c.method === 'HEAD' && r.method === 'GET'));
     for (const r of c.to) (r.from ||= []).push(c);
   }
-  return { root, parts, configured, problems, files, routes, calls, tables: files.filter(f => !f.test).flatMap(tablesIn), pages: files.filter(f => !f.test && PAGE.test(f.rel)) };
+  // if (method === 'POST' && pathname === '/login'): a router written by hand. Nobody can say that an address is missing there.
+  const hand = files.filter(f => !f.test && /\b(?:pathname|url|path|route)\s*(?:===?|\.(?:startsWith|match|includes)\()\s*(?:["'`]\/|\/)|\.(?:match|exec|test)\(\s*(?:pathname|url|path|req\.url)\b/.test(f.code) && /\bcreateServer\s*\(|\breq(?:uest)?\.(?:url|method)\b|\b(?:Bun|Deno)\.serve\s*\(/.test(f.code));
+  return { root, hand, parts, configured, problems, files, routes, calls, tables: files.filter(f => !f.test).flatMap(tablesIn), pages: files.filter(f => !f.test && PAGE.test(f.rel)) };
 }
 
 const where = (p, f, line) => (p.parts.length > 1 ? `${f.part.name}: ` : '') + f.rel + (line ? `:${line}` : '');
