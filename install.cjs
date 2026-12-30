@@ -44,9 +44,14 @@ for (const src of walk(from)) {
   fs.copyFileSync(src, dst); done.push(rel);
 }
 
-if (mode === 'remove') delete hooks['kit-guard'];
-else hooks['kit-guard'] = { PreToolUse: [{ matcher: 'run_command', hooks: [{ type: 'command', timeout: 10,
-  command: `node "${path.join(to, 'hooks', 'kit-guard.cjs').replace(/\\/g, '/')}"` }] }] };
+if (mode === 'remove') { delete hooks['kit-guard']; delete hooks['kit-finish']; }
+else {
+  const run = f => ({ type: 'command', timeout: 10, command: `node "${path.join(to, 'hooks', f).replace(/\\/g, '/')}"` });
+  // A user who switched one of them off keeps it off, also after an update.
+  const off = k => (hooks[k] && hooks[k].enabled === false ? { enabled: false } : {});
+  hooks['kit-guard'] = { ...off('kit-guard'), PreToolUse: [{ matcher: 'run_command', hooks: [run('kit-guard.cjs')] }] };
+  hooks['kit-finish'] = { ...off('kit-finish'), Stop: [run('kit-finish.cjs')] };
+}
 if (mode !== 'remove' || fs.existsSync(hooksFile)) {
   if (Object.keys(hooks).length) fs.writeFileSync(hooksFile, JSON.stringify(hooks, null, 2) + '\n');
   else fs.unlinkSync(hooksFile);

@@ -70,6 +70,19 @@ You do not have to remember any command. After the installation, the rule [kit-0
 3. check the real result before it says "done"
 4. compare it with **every** wish you had, and name what is missing
 
+### No shortcuts, and this one is checked
+
+AIs like to take shortcuts: `// TODO`, `// ... rest of the code`, sample data, a button that does nothing. A rule alone does not stop that. So when the AI wants to say "Done!", a small program (`kit-finish`) reads **the code that it has just written**, and sends half-finished pieces back **once**:
+
+```text
+- src/Login.jsx:42 (left for later): `// TODO: check the password`
+Finish each one properly now ... or say plainly what is missing.
+```
+
+In a live try Antigravity wrote *"Done! Shipping works."* It was sent back, and then said: *"What is missing: shipping rates for countries other than Germany and France."*
+
+It uses no AI and no internet, and takes less than a second. It speaks up only about new code, never twice for one request, and not when the AI tells you openly that something is missing. We ran it over six well-known open-source projects: in 527,000 lines it would have spoken up at 125, and many of those are real TODOs. It finds typical shortcuts, not all of them. To switch it off, open `.agents/hooks.json` and add `"enabled": false,` inside `"kit-finish"`.
+
 Only two things are stronger than the kit: **safety**, and **what you say yourself**.
 
 **Honest:** a rule is an instruction, not a lock. In a very long chat an AI can forget it. You notice it at once, because the `Kit:` line is missing. Then write:
@@ -96,7 +109,7 @@ The whole way from idea to live, with an example: **[HOW-TO-WORK.md](HOW-TO-WORK
 
 ## What the installer does
 
-It copies files into the `.agents` folder of your project, and adds one safety check to `.agents/hooks.json`. It does not overwrite your files, and it keeps other hooks and skills, such as those of CodeRoof. It sends nothing and changes nothing outside of this project.
+It copies files into the `.agents` folder of your project, and adds two small checks to `.agents/hooks.json` (dangerous commands, and shortcuts). It does not overwrite your files, and it keeps other hooks and skills, such as those of CodeRoof. It sends nothing and changes nothing outside of this project.
 
 | Later | Add to the end of the command, for example `npx github:Dev-Aryan-coder/Antigravity-Skill-Kit . --update` |
 |---|---|

@@ -26,6 +26,16 @@ This project uses the Antigravity Skill Kit. It is not a suggestion. It applies 
 | Code that you did not write | `understand-project` |
 | New chat, old project | `continue` |
 
+## No shortcuts
+Half-finished work costs the user more than no work, because it looks finished. Never:
+- cut code off with `// ...` or "rest stays the same", or leave a `TODO` for the user to find
+- put in sample data, a fake answer or an empty button, so that it only looks right
+- build the easy half and stay silent about the hard half
+- swallow an error, switch off a test, or loosen a check to make something pass
+- write "this should work" instead of trying it
+
+Is it too much for one answer? Then finish **one part completely**, and say: "Part 1 of 3 is finished. Parts 2 and 3 are missing." That is honest work. A small program (`kit-finish`) reads your new code when you want to stop, and sends shortcuts back to you.
+
 ## Before you say "done"
 - Use `verify-work`: run it, look at the real result, and say what you did not check.
 - Compare the result with every single wish of the user. Name what is missing.
