@@ -1,0 +1,13 @@
+{
+  "name": "antigravity-skill-kit",
+  "version": "1.0.0",
+  "description": "45 skills, 17 agents and rules that teach Google Antigravity how to plan, build, test and report honestly.",
+  "license": "MIT",
+  "author": "Dev-Aryan-coder",
+  "repository": { "type": "git", "url": "git+https://github.com/Dev-Aryan-coder/Antigravity-Skill-Kit.git" },
+  "bin": { "antigravity-skill-kit": "install.cjs" },
+  "files": ["install.cjs", "kit", "README.md", "LICENSE"],
+  "scripts": { "test": "node test.cjs" },
+  "keywords": ["antigravity", "skills", "ai-agents", "agent-skills", "rules", "vibe-coding"],
+  "engines": { "node": ">=18" }
+}

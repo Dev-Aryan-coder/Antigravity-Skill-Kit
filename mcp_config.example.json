@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "claude": {
+      "serverUrl": "https://platform.claude.com/docs/mcp"
+    },
+    "context7": {
+      "serverUrl": "https://mcp.context7.com/mcp"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "out": "demo.mp4",
+  "size": "1920x1080",
+  "voice": "en-IN-PrabhatNeural",
+  "look": {
+    "background": "#0b1f14",
+    "text": "#f4f7fb",
+    "accent": "#22c55e"
+  },
+  "scenes": [
+    {
+      "id": "01-title",
+      "show": {
+        "title": "College Canteen",
+        "text": "Order food between classes"
+      },
+      "say": [
+        "This is College Canteen.",
+        "Order your snack before the lunch rush."
+      ]
+    },
+    {
+      "id": "02-order",
+      "show": "http://localhost:4598/app.html",
+      "say": [
+        "Asha types dosa into the order box.",
+        "One click submits her order.",
+        "Her order shows up, ready in ten minutes."
+      ],
+      "do": [
+        { "on": 1, "type": "dosa", "into": "#dish" },
+        { "on": 2, "click": "button" },
+        { "on": 3, "mark": ".o", "for": 2.4 }
+      ]
+    },
+    {
+      "id": "03-menu",
+      "show": "same",
+      "say": [
+        "Scroll down to check today's specials.",
+        "Today's menu has samosa, dosa, and tea."
+      ],
+      "do": [
+        { "on": 1, "scroll": "#today" },
+        { "on": 2, "mark": "#today", "for": 2.2 }
+      ]
+    },
+    {
+      "id": "04-end",
+      "show": {
+        "title": "Try It Today",
+        "text": "http://localhost:4598/app.html"
+      },
+      "say": [
+        "Try it before your next break.",
+        "Open the canteen page and place your order."
+      ]
+    }
+  ]
+}

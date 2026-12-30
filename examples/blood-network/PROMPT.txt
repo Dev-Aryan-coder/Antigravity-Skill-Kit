@@ -1,0 +1,18 @@
+/start-project This is a serious, large project. Size: large.
+
+GOAL: Hospitals find and reserve the right blood within minutes, and donors are called when stock is low.
+USERS AND LOAD: 3000 hospitals and blood banks, 2 million donors, about 1 million stock changes per day, peak after accidents and disasters
+MUST DO: hospitals search and reserve blood; blood banks update stock; donors register and book; the system calls matching donors; AI predicts shortages
+MUST NEVER: give one unit to two hospitals, show donor health data to the wrong person, lose a reservation
+QUALITY: search answers within 1 second, available day and night, English and Hindi, works on slow phones
+RULES OF THE FIELD: health, I do not know the rules
+LIMITS: team of 5 developers, start in one city, budget not decided
+
+Before the plan:
+1. Use field-guide to read the chapters that match this project and this field.
+2. Use design-architecture: compare 2 or 3 architectures, calculate the load, choose the simplest one that is enough, and write down when it will no longer be enough.
+3. Use threat-model for everything that holds money, private data or permissions.
+4. If AI is a core part, use build-ai-feature. If it needs the cloud, use go-cloud-native.
+Then make phases. Phase 1 must contain every main action in its simplest form, end to end.
+Show me: the plan in simple words, the costs you verified, the 5 biggest risks, and what you are not sure about.
+Terminal commands are not available here, so use only your file tools. Nobody can answer questions now, so you decide.

@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+*.bak
+
+# Private notes about one work session, not part of the kit
+HOW-CLAUDE-CODE-WORKS.md
